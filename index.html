@@ -291,6 +291,97 @@ img{display:block}
 .ctalink{width:100%;height:40px;background:white;color:var(--mid);border:1.5px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;transition:.15s;cursor:pointer}
 .ctalink:hover{border-color:var(--red);color:var(--red)}
 .ctalink svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5}
+
+/* CART DRAWER */
+#cartov{
+  display:none;position:fixed;inset:0;z-index:950;background:rgba(8,10,18,.48);
+  backdrop-filter:blur(6px)
+}
+#cartov.on{display:block}
+.cartpanel{
+  position:absolute;top:0;right:0;width:min(100%,430px);height:100%;background:white;
+  box-shadow:-24px 0 70px rgba(0,0,0,.18);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .22s ease
+}
+#cartov.on .cartpanel{transform:translateX(0)}
+.bcart.has-items{box-shadow:0 10px 24px rgba(232,25,44,.18)}
+.carthead{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  padding:20px 20px 16px;border-bottom:1px solid var(--border)
+}
+.carthead h3{font-size:24px;font-weight:800;color:var(--dark);line-height:1.1;font-family:'DM Serif Display',serif}
+.carteyebrow{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.cartmeta{font-size:12px;color:var(--muted);margin-top:6px}
+.cartclose{
+  width:38px;height:38px;border-radius:12px;background:#f3f4f6;color:var(--mid);
+  display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0
+}
+.cartclose:hover{background:#e5e7eb;color:var(--red)}
+.cartclose svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5}
+.cartempty{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:28px;color:var(--muted)
+}
+.cartempty .cartbadge{
+  width:74px;height:74px;border-radius:24px;background:var(--red-l);display:flex;
+  align-items:center;justify-content:center;margin-bottom:16px;border:1px solid var(--red-m)
+}
+.cartempty .cartbadge svg{width:32px;height:32px;stroke:var(--red);fill:none;stroke-width:1.9}
+.cartempty h4{font-size:19px;font-weight:800;color:var(--dark);font-family:'DM Serif Display',serif;margin-bottom:6px}
+.cartempty p{font-size:12.5px;line-height:1.7;max-width:250px}
+.carthas{display:none;flex:1;min-height:0;flex-direction:column}
+.cartitems{flex:1;overflow:auto;padding:14px}
+.cartcard{
+  display:grid;grid-template-columns:82px 1fr;gap:12px;padding:11px;background:#fbfbfc;
+  border:1px solid var(--border);border-radius:16px
+}
+.cartcard + .cartcard{margin-top:10px}
+.cartthumb{width:82px;height:82px;border-radius:12px;overflow:hidden;background:#f3f4f6}
+.cartthumb img{width:100%;height:100%;object-fit:cover}
+.cartbody{display:flex;flex-direction:column;min-width:0}
+.cartcat{font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.cartname{font-size:14px;font-weight:700;color:var(--dark);line-height:1.3;margin-bottom:6px}
+.cartdesc{font-size:12px;color:var(--muted);margin-bottom:10px}
+.carttools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cartqty{
+  display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;
+  overflow:hidden;background:white
+}
+.cartqty button{
+  width:34px;height:34px;background:#f9fafb;color:var(--mid);font-size:18px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;transition:background .15s
+}
+.cartqty button:hover{background:#f3f4f6}
+.cartqty button:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+.cartqty button + button{border-left:1px solid var(--border)}
+.cartqty .cartminus{border-right:1px solid var(--border)}
+.cartqv{min-width:92px;padding:0 12px;font-size:12.5px;font-weight:700;color:var(--dark);text-align:center}
+.cartremove{
+  font-size:11.5px;font-weight:700;color:var(--muted);background:white;border:1.5px solid var(--border);
+  border-radius:10px;height:34px;padding:0 12px;transition:.15s
+}
+.cartremove:hover{border-color:var(--red);color:var(--red)}
+.cartfoot{border-top:1px solid var(--border);padding:16px 14px 18px;background:white}
+.cartstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cartstat{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 11px}
+.cartstat span{display:block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cartstat strong{font-size:13px;font-weight:800;color:var(--dark)}
+.cartactions{display:flex;gap:8px}
+.cartghost,.cartcta{
+  flex:1;height:44px;border-radius:12px;font-size:12.5px;font-weight:700;display:flex;
+  align-items:center;justify-content:center;gap:7px;transition:.15s
+}
+.cartghost{background:white;color:var(--mid);border:1.5px solid var(--border)}
+.cartghost:hover{border-color:var(--red);color:var(--red)}
+.cartcta{background:var(--red);color:white}
+.cartcta:hover{background:var(--red-d)}
+.cartcta svg{width:16px;height:16px;fill:white}
+
+@media (max-width:960px){
+  .cartstats{grid-template-columns:1fr}
+  .cartactions{flex-direction:column}
+  .cartpanel{width:min(100%,390px)}
+}
 </style>
 </head>
 <body>
@@ -318,7 +409,7 @@ img{display:block}
     </div>
     <div class="hact">
       <button class="bgh">Giriş Yap</button>
-      <button class="bcart">
+      <button class="bcart" id="cartToggle" type="button" onclick="toggleCart()">
         <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
         Sepetim <span class="ccount" id="ccount">0</span>
       </button>
@@ -525,6 +616,48 @@ img{display:block}
   </div>
 </div>
 
+<!-- CART DRAWER -->
+<div id="cartov" onclick="if(event.target===this)closeCart()">
+  <aside class="cartpanel">
+    <div class="carthead">
+      <div>
+        <div class="carteyebrow">Canli Sepet</div>
+        <h3>Sepetim</h3>
+        <p class="cartmeta" id="cartmeta">Henuz urun eklenmedi</p>
+      </div>
+      <button class="cartclose" type="button" onclick="closeCart()" aria-label="Sepeti kapat">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cartempty" id="cartempty">
+      <div class="cartbadge">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </div>
+      <h4>Sepet su an bos</h4>
+      <p>Urunleri sepete ekledikce burada gorecek, miktarlari guncelleyebilecek ve siparis ozetini WhatsApp'a gonderebileceksin.</p>
+    </div>
+
+    <div class="carthas" id="carthas">
+      <div class="cartitems" id="cartitems"></div>
+      <div class="cartfoot">
+        <div class="cartstats">
+          <div class="cartstat"><span>Kalem</span><strong id="cartlines">0 kalem</strong></div>
+          <div class="cartstat"><span>Adetli</span><strong id="cartpieces">-</strong></div>
+          <div class="cartstat"><span>Tartili</span><strong id="cartweight">-</strong></div>
+        </div>
+        <div class="cartactions">
+          <button class="cartghost" type="button" onclick="clearCart()">Sepeti Temizle</button>
+          <button class="cartcta" type="button" onclick="orderCartWA()">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+            Siparis Ozetini Gonder
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
 <!-- FOOTER -->
 <footer class="footer">
   <div class="fm">
@@ -692,6 +825,243 @@ function resetCBtn(){
   b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="white" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Sepete Ekle';
   b.style.background='';
 }
+
+let curId=null, cartItems=[], cartSeq=0, cartCloseTimer=null;
+const CART_KEY='samsat-cart-v1';
+
+function isCartOpen(){
+  const el=document.getElementById('cartov');
+  return !!el && el.style.display==='block';
+}
+function syncBodyLock(){
+  const modalOpen=document.getElementById('mov').style.display==='block';
+  document.body.style.overflow=(modalOpen||isCartOpen())?'hidden':'';
+}
+function formatWeight(amount){
+  const kg=amount/1000;
+  return Number.isInteger(kg)?`${kg} kg`:`${kg.toFixed(1)} kg`;
+}
+function formatAmount(item){
+  return item.weighted?formatWeight(item.amount):`${item.amount} adet`;
+}
+function getCurrentAmount(){
+  if(!cur) return null;
+  return {weighted:cur.weighted,amount:cur.weighted?gram:adet};
+}
+function updateCartCount(){
+  cartN=cartItems.length;
+  const countEl=document.getElementById('ccount');
+  const toggle=document.getElementById('cartToggle');
+  if(countEl) countEl.textContent=cartN;
+  if(toggle) toggle.classList.toggle('has-items',cartN>0);
+}
+function getCartMetrics(){
+  let pieces=0, grams=0;
+  cartItems.forEach(item=>{
+    if(item.weighted) grams+=item.amount;
+    else pieces+=item.amount;
+  });
+  return {lines:cartItems.length,pieces,grams};
+}
+function persistCart(){
+  try{
+    localStorage.setItem(CART_KEY,JSON.stringify({items:cartItems,seq:cartSeq}));
+  }catch(_){}
+}
+function loadCart(){
+  try{
+    const raw=localStorage.getItem(CART_KEY);
+    if(raw){
+      const saved=JSON.parse(raw);
+      if(Array.isArray(saved.items)){
+        cartItems=saved.items.filter(item=>item&&DB[item.pid]).map(item=>({
+          lineId:Number.isFinite(item.lineId)?item.lineId:0,
+          pid:item.pid,
+          weighted:!!item.weighted,
+          amount:Number.isFinite(item.amount)?item.amount:(item.weighted?5000:1)
+        }));
+      }
+      cartSeq=Number.isFinite(saved.seq)?saved.seq:cartItems.reduce((max,item)=>Math.max(max,item.lineId),0);
+    }
+  }catch(_){
+    cartItems=[];
+    cartSeq=0;
+  }
+  renderCart();
+}
+function openModal(id){
+  const p=DB[id]; if(!p) return;
+  cur=p; curId=id; gram=5000; adet=1;
+  document.getElementById('mi').src=p.img;
+  document.getElementById('mi').alt=p.name;
+  document.getElementById('mcatl').textContent=p.cat;
+  document.getElementById('micatl').textContent=p.cat;
+  document.getElementById('mname').textContent=p.name;
+  document.getElementById('mdesc').textContent=p.desc;
+  document.getElementById('clink').href=p.url;
+  let bh=`<span class="mbdg" style="background:${p.bclr}">${p.badge}</span>`;
+  if(p.disc) bh+=`<span class="mbdg" style="background:rgba(22,163,74,.9)">${p.disc}</span>`;
+  document.getElementById('mbdgs').innerHTML=bh;
+  document.getElementById('mfeats').innerHTML=p.tags.map(t=>`<span class="mfeat">${t}</span>`).join('');
+  const qg=document.getElementById('qgram'), qa=document.getElementById('qadet');
+  if(p.weighted){qg.style.display='block';qa.style.display='none';renderG();}
+  else{qg.style.display='none';qa.style.display='block';renderA();}
+  resetCBtn();
+  document.getElementById('mov').style.display='block';
+  syncBodyLock();
+}
+function closeModal(){
+  document.getElementById('mov').style.display='none';
+  syncBodyLock();
+}
+function openCart(){
+  const overlay=document.getElementById('cartov');
+  clearTimeout(cartCloseTimer);
+  renderCart();
+  overlay.style.display='block';
+  requestAnimationFrame(()=>overlay.classList.add('on'));
+  syncBodyLock();
+}
+function closeCart(){
+  const overlay=document.getElementById('cartov');
+  if(!overlay||overlay.style.display!=='block') return;
+  overlay.classList.remove('on');
+  syncBodyLock();
+  clearTimeout(cartCloseTimer);
+  cartCloseTimer=setTimeout(()=>{
+    overlay.style.display='none';
+    syncBodyLock();
+  },220);
+}
+function toggleCart(){
+  if(isCartOpen()) closeCart();
+  else openCart();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if(isCartOpen()) closeCart();
+  else closeModal();
+});
+function renderG(){
+  document.getElementById('gval').textContent=formatWeight(gram).replace(' kg','');
+  document.getElementById('gminus').disabled=gram<=5000;
+}
+function changeG(d){const n=gram+d;if(n<5000)return;gram=n;renderG();}
+function renderA(){
+  document.getElementById('aval').textContent=adet;
+  document.getElementById('aminus').disabled=adet<=1;
+}
+function changeA(d){const n=adet+d;if(n<1)return;adet=n;renderA();}
+function getSummary(){
+  if(!cur) return '';
+  const amount=getCurrentAmount();
+  return `${cur.name} - ${formatAmount(amount)}`;
+}
+function orderWA(){
+  const msg=encodeURIComponent(`Merhaba, Samsat GIDA'dan siparis vermek istiyorum:\n\n${getSummary()}\n\nBilgi ve fiyat alabilir miyim?`);
+  window.open(`https://wa.me/905303020001?text=${msg}`,'_blank');
+}
+function renderCart(){
+  updateCartCount();
+  const empty=document.getElementById('cartempty');
+  const full=document.getElementById('carthas');
+  const list=document.getElementById('cartitems');
+  const meta=document.getElementById('cartmeta');
+  if(!empty||!full||!list||!meta) return;
+  const metrics=getCartMetrics();
+  meta.textContent=metrics.lines?`${metrics.lines} siparis kalemi hazir`:'Henuz urun eklenmedi';
+  if(!cartItems.length){
+    empty.style.display='flex';
+    full.style.display='none';
+    list.innerHTML='';
+    document.getElementById('cartlines').textContent='0 kalem';
+    document.getElementById('cartpieces').textContent='-';
+    document.getElementById('cartweight').textContent='-';
+    return;
+  }
+  empty.style.display='none';
+  full.style.display='flex';
+  list.innerHTML=cartItems.map(item=>{
+    const p=DB[item.pid];
+    if(!p) return '';
+    const min=item.weighted?5000:1;
+    const step=item.weighted?500:1;
+    return `<div class="cartcard">
+      <div class="cartthumb"><img src="${p.img}" alt="${p.name}"></div>
+      <div class="cartbody">
+        <div class="cartcat">${p.cat}</div>
+        <div class="cartname">${p.name}</div>
+        <div class="cartdesc">${formatAmount(item)}</div>
+        <div class="carttools">
+          <div class="cartqty">
+            <button class="cartminus" type="button" onclick="changeCartItem(${item.lineId},-${step})" ${item.amount<=min?'disabled':''}>-</button>
+            <div class="cartqv">${formatAmount(item)}</div>
+            <button type="button" onclick="changeCartItem(${item.lineId},${step})">+</button>
+          </div>
+          <button class="cartremove" type="button" onclick="removeCartItem(${item.lineId})">Kaldir</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cartlines').textContent=`${metrics.lines} kalem`;
+  document.getElementById('cartpieces').textContent=metrics.pieces?`${metrics.pieces} adet`:'-';
+  document.getElementById('cartweight').textContent=metrics.grams?formatWeight(metrics.grams):'-';
+}
+function addCart(){
+  if(!cur||!curId) return;
+  cartSeq+=1;
+  cartItems.unshift({
+    lineId:cartSeq,
+    pid:curId,
+    weighted:cur.weighted,
+    amount:cur.weighted?gram:adet
+  });
+  persistCart();
+  renderCart();
+  const b=document.getElementById('cbtn');
+  b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Sepete Eklendi';
+  b.style.background='#16a34a';
+  setTimeout(()=>{
+    resetCBtn();
+    closeModal();
+    openCart();
+  },180);
+}
+function changeCartItem(lineId,delta){
+  const item=cartItems.find(entry=>entry.lineId===lineId);
+  if(!item) return;
+  const min=item.weighted?5000:1;
+  const next=item.amount+delta;
+  if(next<min) return;
+  item.amount=next;
+  persistCart();
+  renderCart();
+}
+function removeCartItem(lineId){
+  cartItems=cartItems.filter(item=>item.lineId!==lineId);
+  persistCart();
+  renderCart();
+}
+function clearCart(){
+  if(!cartItems.length) return;
+  cartItems=[];
+  persistCart();
+  renderCart();
+}
+function orderCartWA(){
+  if(!cartItems.length) return;
+  const metrics=getCartMetrics();
+  const lines=cartItems.map((item,index)=>{
+    const p=DB[item.pid];
+    return `${index+1}. ${p.name} - ${formatAmount(item)}`;
+  }).join('\n');
+  const totals=[];
+  if(metrics.pieces) totals.push(`Adetli urunler: ${metrics.pieces} adet`);
+  if(metrics.grams) totals.push(`Tartili urunler: ${formatWeight(metrics.grams)}`);
+  const msg=encodeURIComponent(`Merhaba, Samsat GIDA'dan sepetimdeki urunler icin siparis vermek istiyorum:\n\n${lines}\n\n${totals.join('\n')}\n\nBilgi ve fiyat alabilir miyim?`);
+  window.open(`https://wa.me/905303020001?text=${msg}`,'_blank');
+}
+loadCart();
 
 /* Category filter */
 const FMAP={tumu:null,cigkofte:'cigkofte',durum:'durum',sokak:'sokak',tatlilar:'tatlilar',soslar:'soslar'};
