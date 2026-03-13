@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsat GIDA — Ürün Kataloğu</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e8192c;--red-d:#c8101f;--red-l:#fef2f3;--red-m:#fecdd2;
+  --dark:#0e1117;--dark2:#1a1f2e;--mid:#374151;--muted:#6b7280;
+  --border:#e5e7eb;--bg:#f4f5f7;--white:#fff;--green:#16a34a;
+  --xs:0 1px 3px rgba(0,0,0,.06);--sm:0 2px 10px rgba(0,0,0,.08);
+  --md:0 8px 28px rgba(0,0,0,.12);--lg:0 20px 60px rgba(0,0,0,.22);
+  --r:14px;--rs:8px;--rx:6px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none}
+img{display:block}
+
+/* TOPBAR */
+.topbar{background:var(--dark2);color:#8899bb;font-size:11.5px;font-weight:500;padding:8px 0;text-align:center}
+.topbar strong{color:#f9fafb;font-weight:700}
+.topbar a{color:var(--red);font-weight:700;margin-left:6px}
+
+/* HEADER */
+.header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:var(--xs)}
+.hi{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 32px;height:66px}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.lmark{width:42px;height:42px;background:var(--red);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.lmark svg{width:24px;height:24px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round}
+.lname{font-size:17px;font-weight:800;color:var(--dark);letter-spacing:-.5px;font-family:'DM Serif Display',serif}
+.lsub{font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;margin-top:1px}
+.locpill{display:flex;align-items:center;gap:8px;padding:0 13px;height:38px;border:1.5px solid var(--border);border-radius:var(--rs);cursor:pointer;flex-shrink:0;transition:border-color .15s}
+.locpill:hover{border-color:var(--red)}
+.locpill svg{width:14px;height:14px;stroke:var(--red);fill:none;stroke-width:2}
+.llabel{font-size:9px;font-weight:600;color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.5px}
+.lcity{font-size:12.5px;font-weight:700;color:var(--dark);display:block}
+.lchev{width:11px;height:11px;stroke:var(--muted)!important;fill:none;stroke-width:2.5;margin-left:2px}
+.srch{flex:1;position:relative}
+.srch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
+.srch input{width:100%;height:38px;padding:0 14px 0 38px;border:1.5px solid var(--border);border-radius:var(--rs);font-family:inherit;font-size:13px;background:#f9fafb;color:var(--dark);outline:none;transition:.15s}
+.srch input::placeholder{color:#9ca3af}
+.srch input:focus{border-color:var(--red);background:white}
+.hact{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.bgh{height:38px;padding:0 15px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:12.5px;font-weight:600;color:var(--mid);background:white;transition:.15s}
+.bgh:hover{border-color:var(--red);color:var(--red)}
+.bcart{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;background:var(--red);color:white;border-radius:var(--rs);font-size:13px;font-weight:700;transition:background .15s}
+.bcart:hover{background:var(--red-d)}
+.bcart svg{width:16px;height:16px;stroke:white;fill:none;stroke-width:2}
+.ccount{background:white;color:var(--red);width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+/* NAV */
+.pnav{background:white;border-bottom:1px solid var(--border)}
+.pni{max-width:1360px;margin:0 auto;padding:0 32px;display:flex;align-items:center}
+.ptab{padding:0 16px;height:44px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:.15s}
+.ptab:hover{color:var(--dark)}
+.ptab.on{color:var(--red);border-bottom-color:var(--red);font-weight:700}
+
+/* BREADCRUMB */
+.bcrumb{background:white;border-bottom:1px solid var(--border)}
+.bci{max-width:1360px;margin:0 auto;padding:9px 32px;display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:500}
+.bci a{color:var(--muted);transition:color .15s}
+.bci a:hover{color:var(--red)}
+.bci svg{width:11px;height:11px;stroke:var(--muted);fill:none;stroke-width:2.5}
+.bci .cur{color:var(--dark);font-weight:600}
+
+/* LAYOUT */
+.main{max-width:1360px;margin:0 auto;padding:22px 32px 56px;display:grid;grid-template-columns:244px 1fr;gap:22px;align-items:start}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:12px;position:sticky;top:112px}
+.sblock{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.stitle{padding:13px 16px 9px;font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+.crow{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mid);border-left:3px solid transparent;transition:.12s}
+.crow:hover{background:var(--red-l);color:var(--red)}
+.crow.on{background:var(--red-l);color:var(--red);border-left-color:var(--red);font-weight:700}
+.cico{width:30px;height:30px;border-radius:var(--rx);background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cico svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:1.8}
+.crow.on .cico{background:var(--red-m)}
+.crow.on .cico svg{stroke:var(--red)}
+.cct{margin-left:auto;background:var(--bg);color:var(--muted);font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px}
+.crow.on .cct{background:var(--red-m);color:var(--red)}
+.hrsblk{background:white;border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.hrsblk .stitle{padding:0 0 9px;border:none}
+.hrow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px;font-weight:500;color:var(--mid);border-bottom:1px solid #f3f4f6}
+.hrow:last-child{border:none}
+.hopen{color:var(--green);font-weight:700}
+.tblk{display:flex;flex-direction:column;gap:8px}
+.tpill{background:white;border:1px solid var(--border);border-radius:var(--rs);padding:11px 14px;display:flex;align-items:center;gap:10px}
+.tpill svg{width:17px;height:17px;stroke:var(--red);fill:none;stroke-width:1.8;flex-shrink:0}
+.tpill span{font-size:12px;font-weight:600;color:var(--mid);line-height:1.4}
+.ctblk{background:var(--dark2);border-radius:var(--r);padding:18px}
+.ctblk h4{font-size:13px;font-weight:700;color:white;margin-bottom:5px;line-height:1.4}
+.ctblk p{font-size:11px;color:#8899bb;line-height:1.6;margin-bottom:14px}
+.cline{display:flex;align-items:center;gap:7px;font-size:12px;color:#c8d0e0;margin-bottom:8px;font-weight:500}
+.cline svg{width:13px;height:13px;stroke:#8899bb;fill:none;stroke-width:1.8;flex-shrink:0}
+.bwa{width:100%;height:38px;background:#25d366;color:white;border-radius:var(--rs);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;transition:background .15s}
+.bwa:hover{background:#1ea855}
+.bwa svg{width:15px;height:15px;fill:white}
+
+/* BANNERS */
+.banners{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.bnr{border-radius:var(--r);overflow:hidden;position:relative;cursor:pointer}
+.bn1{background:linear-gradient(135deg,#0f1220,#2a0d1a)}
+.bn2{background:linear-gradient(135deg,#082e3a,#0e5f78)}
+.bni{display:flex;align-items:stretch;min-height:168px}
+.bnl{flex:1;padding:24px 22px 24px 26px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.bnr2{width:155px;flex-shrink:0;position:relative;overflow:hidden}
+.bnr2::before{content:'';position:absolute;left:0;top:0;bottom:0;width:44px;z-index:1;pointer-events:none}
+.bn1 .bnr2::before{background:linear-gradient(to right,#0f1220,transparent)}
+.bn2 .bnr2::before{background:linear-gradient(to right,#082e3a,transparent)}
+.bnr2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82);transition:transform .4s}
+.bnr:hover .bnr2 img{transform:scale(1.07)}
+.bnlbl{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:white;background:var(--red);padding:3px 9px;border-radius:3px;margin-bottom:10px;width:fit-content}
+.bn2 .bnlbl{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2)}
+.bnr h2{font-size:18px;font-weight:800;color:white;line-height:1.25;margin-bottom:7px;letter-spacing:-.3px;font-family:'DM Serif Display',serif}
+.bnr p{font-size:11px;color:rgba(255,255,255,.58);line-height:1.6;max-width:200px}
+.bnact{display:flex;align-items:center;gap:10px;margin-top:16px}
+.bnbtn{height:32px;padding:0 14px;background:white;color:var(--dark);border-radius:var(--rx);font-size:11.5px;font-weight:700;transition:opacity .15s}
+.bnbtn:hover{opacity:.9}
+.bnbdg{font-size:10.5px;font-weight:700;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);padding:3px 9px;border-radius:4px}
+
+/* STATS */
+.sbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.sc{background:white;border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;display:flex;align-items:center;gap:11px}
+.sc svg{width:19px;height:19px;stroke:var(--red);fill:none;stroke-width:1.8;flex-shrink:0}
+.sn{font-size:17px;font-weight:800;color:var(--dark);line-height:1;font-family:'DM Serif Display',serif}
+.sl{font-size:9.5px;font-weight:600;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+
+/* SEC HEAD + CHIPS */
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.shead h2{font-size:16px;font-weight:800;color:var(--dark)}
+.stot{font-size:12px;font-weight:500;color:var(--muted)}
+.frow{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}
+.fchip{height:32px;padding:0 14px;border:1.5px solid var(--border);border-radius:20px;font-size:12px;font-weight:600;color:var(--muted);background:white;transition:.15s}
+.fchip:hover{border-color:var(--red);color:var(--red)}
+.fchip.on{background:var(--red);color:white;border-color:var(--red)}
+
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcard{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--md);border-color:transparent}
+.pcard.dk{background:var(--dark2);border-color:#2a3040}
+.pcard.dk:hover{border-color:transparent}
+.pimg{position:relative;height:174px;background:#f0f2f5;overflow:hidden;flex-shrink:0}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.pcard:hover .pimg img{transform:scale(1.05)}
+.ptags{position:absolute;top:10px;left:10px;display:flex;gap:5px}
+.pt{font-size:8.5px;font-weight:700;letter-spacing:.3px;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+.ptr{background:var(--red);color:white}
+.ptd{background:rgba(17,24,39,.82);color:white}
+.ptt{background:#0d8fa5;color:white}
+.ptg{background:#16a34a;color:white}
+.pta{background:#b45309;color:white}
+.ptp{background:#7c3aed;color:white}
+.pdisc{position:absolute;top:10px;right:10px;background:#dcfce7;color:#15803d;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:3px;border:1px solid #d1fae5}
+.pqa{position:absolute;bottom:0;left:0;right:0;background:rgba(232,25,44,.95);color:white;font-size:12px;font-weight:700;padding:9px;text-align:center;transform:translateY(100%);transition:transform .22s;display:flex;align-items:center;justify-content:center;gap:6px}
+.pqa svg{width:13px;height:13px;stroke:white;fill:none;stroke-width:2.5}
+.pcard:hover .pqa{transform:translateY(0)}
+.pbody{padding:13px;flex:1;display:flex;flex-direction:column}
+.pcat{font-size:9.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.pname{font-size:13.5px;font-weight:700;color:var(--dark);line-height:1.3;margin-bottom:5px}
+.pcard.dk .pname{color:#f9fafb}
+.pdesc{font-size:11.5px;color:var(--muted);line-height:1.55;flex:1;margin-bottom:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard.dk .pdesc{color:#8899bb}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.pmetas{display:flex;gap:4px;flex-wrap:wrap}
+.pmeta{font-size:9px;font-weight:600;background:var(--bg);color:var(--muted);padding:3px 7px;border-radius:4px}
+.pcard.dk .pmeta{background:#2a3040;color:#8899bb}
+.badd{height:32px;padding:0 12px;background:var(--red);color:white;border-radius:var(--rx);font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:5px;flex-shrink:0;transition:background .15s}
+.badd:hover{background:var(--red-d)}
+.badd svg{width:12px;height:12px;stroke:white;fill:none;stroke-width:3}
+
+/* INFO STRIP */
+.istrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.icard{background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;display:flex;gap:13px;align-items:flex-start}
+.iico{width:38px;height:38px;border-radius:var(--rs);background:var(--red-l);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.iico svg{width:17px;height:17px;stroke:var(--red);fill:none;stroke-width:1.8}
+.icard h4{font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:3px}
+.icard p{font-size:11px;color:var(--muted);line-height:1.55}
+
+/* PROMO */
+.promo{background:linear-gradient(135deg,var(--red),#a5001a);border-radius:var(--r);padding:34px 38px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:28px;overflow:hidden;position:relative}
+.promo::after{content:'';position:absolute;width:380px;height:380px;background:rgba(255,255,255,.04);border-radius:50%;top:-180px;right:260px;pointer-events:none}
+.promo-l h2{font-size:24px;font-weight:800;color:white;line-height:1.25;margin-bottom:9px;font-family:'DM Serif Display',serif}
+.promo-l p{font-size:12px;color:rgba(255,255,255,.72);line-height:1.65;margin-bottom:18px;max-width:360px}
+.promo-a{display:flex;gap:9px;flex-wrap:wrap}
+.pwa{height:40px;padding:0 18px;background:#25d366;color:white;border-radius:var(--rs);font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;transition:background .15s}
+.pwa:hover{background:#1ea855}
+.pwa svg{width:16px;height:16px;fill:white}
+.pwh{height:40px;padding:0 18px;background:white;color:var(--red);border-radius:var(--rs);font-size:13px;font-weight:700;transition:background .15s}
+.pwh:hover{background:#f9fafb}
+.pstats{display:flex;gap:9px;flex-shrink:0}
+.pst{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:18px 22px;text-align:center;color:white;min-width:90px}
+.psn{font-size:24px;font-weight:800;line-height:1;font-family:'DM Serif Display',serif}
+.psl{font-size:9.5px;font-weight:600;color:rgba(255,255,255,.58);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+/* FOOTER */
+.footer{background:var(--dark2);margin-top:48px}
+.fm{max-width:1360px;margin:0 auto;padding:46px 32px 30px;display:grid;grid-template-columns:2.2fr 1fr 1fr 1.6fr;gap:38px}
+.fb .fbl{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.fb .fbm{width:36px;height:36px;background:var(--red);border-radius:var(--rx);display:flex;align-items:center;justify-content:center}
+.fb .fbm svg{width:20px;height:20px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round}
+.fb .fbn{font-size:16px;font-weight:800;color:white;font-family:'DM Serif Display',serif}
+.fb p{font-size:12px;color:#6b7280;line-height:1.7;max-width:255px}
+.fba{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.fbadge{font-size:9.5px;font-weight:600;color:#8899bb;background:#252e42;padding:4px 9px;border-radius:4px;border:1px solid #2e3a52}
+.fcol h4{font-size:9.5px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.fcol a{display:block;font-size:12.5px;font-weight:500;color:#8899bb;margin-bottom:9px;transition:color .15s}
+.fcol a:hover{color:white}
+.fct h4{font-size:9.5px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.frow2{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px}
+.frow2 svg{width:13px;height:13px;stroke:#6b7280;fill:none;stroke-width:1.8;flex-shrink:0;margin-top:1px}
+.frow2 span{font-size:12px;color:#8899bb;line-height:1.55;font-weight:500}
+.fbot{border-top:1px solid #1f2937;max-width:1360px;margin:0 auto;padding:17px 32px;display:flex;align-items:center;justify-content:space-between}
+.fbot p{font-size:11px;color:#4b5563;font-weight:500}
+.fsoc{display:flex;gap:7px}
+.fsb{width:30px;height:30px;background:#1f2937;border-radius:var(--rx);display:flex;align-items:center;justify-content:center;transition:background .15s;cursor:pointer}
+.fsb:hover{background:var(--red)}
+.fsb svg{width:14px;height:14px;fill:#6b7280;transition:fill .15s}
+.fsb:hover svg{fill:white}
+
+/* ═══════════════════════════
+   MODAL
+═══════════════════════════ */
+#mov{
+  display:none;position:fixed;inset:0;z-index:900;
+  background:rgba(8,10,18,.8);backdrop-filter:blur(8px);
+  overflow-y:auto;padding:32px 16px;
+}
+#mbox{
+  max-width:940px;margin:0 auto;background:white;border-radius:20px;overflow:hidden;
+  box-shadow:0 32px 100px rgba(0,0,0,.45);position:relative;
+  animation:sup .28s cubic-bezier(.22,.68,0,1.2);
+}
+@keyframes sup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.mcls{
+  position:absolute;top:14px;right:14px;z-index:20;width:34px;height:34px;
+  border-radius:50%;background:rgba(0,0,0,.07);display:flex;align-items:center;
+  justify-content:center;transition:background .15s;
+}
+.mcls:hover{background:rgba(0,0,0,.14)}
+.mcls svg{width:15px;height:15px;stroke:#374151;fill:none;stroke-width:2.5}
+.mgrid{display:grid;grid-template-columns:420px 1fr}
+
+/* Modal image side */
+.miside{position:relative;background:#f0f2f4;min-height:480px;overflow:hidden}
+.miside img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .5s}
+#mbox:hover .miside img{transform:scale(1.03)}
+.miov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.4) 0%,transparent 45%)}
+.mbdgs{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap}
+.mbdg{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:white;padding:4px 10px;border-radius:4px}
+.micatl{position:absolute;bottom:14px;left:14px;font-size:10px;font-weight:700;color:rgba(255,255,255,.78);text-transform:uppercase;letter-spacing:.8px}
+
+/* Modal info side */
+.minfo{padding:30px 30px 26px;display:flex;flex-direction:column;min-height:480px}
+.mcatl{font-size:9.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.mname{font-size:26px;font-weight:800;color:var(--dark);line-height:1.15;margin-bottom:10px;letter-spacing:-.5px;font-family:'DM Serif Display',serif}
+.mdesc{font-size:13px;color:var(--muted);line-height:1.68;margin-bottom:18px}
+.mfeats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.mfeat{font-size:11px;font-weight:600;background:#f4f5f7;color:var(--mid);padding:5px 12px;border-radius:20px;border:1px solid var(--border)}
+.mdiv{height:1px;background:var(--border);margin-bottom:20px}
+
+/* Qty stepper */
+.qsec{margin-bottom:20px}
+.qlbl{font-size:10px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.qmin{font-size:10px;font-weight:500;color:var(--muted);font-style:italic;text-transform:none;letter-spacing:0}
+.qstep{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;width:fit-content}
+.qbtn{width:44px;height:46px;background:#f9fafb;font-size:22px;font-weight:300;color:var(--mid);border:none;transition:background .15s;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.qbtn:first-child{border-right:1px solid var(--border)}
+.qbtn:last-child{border-left:1px solid var(--border)}
+.qbtn:hover{background:#f0f1f3}
+.qbtn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+.qdisp{display:flex;align-items:baseline;gap:4px;padding:0 22px;min-width:108px;justify-content:center;background:white}
+.qnum{font-size:20px;font-weight:700;color:var(--dark)}
+.qunit{font-size:12px;font-weight:500;color:var(--muted)}
+.qhint{font-size:10.5px;color:var(--muted);margin-top:8px;font-style:italic}
+
+/* CTA buttons */
+.mctas{display:flex;flex-direction:column;gap:9px;margin-top:auto}
+.ctawa{width:100%;height:50px;background:#25d366;color:white;border-radius:12px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s;cursor:pointer}
+.ctawa:hover{background:#1ea855}
+.ctawa svg{width:18px;height:18px;fill:white;flex-shrink:0}
+.ctacart{width:100%;height:50px;background:var(--red);color:white;border-radius:12px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s;cursor:pointer}
+.ctacart:hover{background:var(--red-d)}
+.ctacart svg{width:17px;height:17px;stroke:white;fill:none;stroke-width:2}
+.ctalink{width:100%;height:40px;background:white;color:var(--mid);border:1.5px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;transition:.15s;cursor:pointer}
+.ctalink:hover{border-color:var(--red);color:var(--red)}
+.ctalink svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  350+ Bayiyle Türkiye'nin 55+ Şehrinde Hizmet Veriyoruz &nbsp;·&nbsp;
+  <strong>Kurumsal &amp; Toplu Sipariş:</strong>
+  <a href="tel:08508508834">0850 850 88 34</a>
+</div>
+
+<header class="header">
+  <div class="hi">
+    <div class="logo">
+      <div class="lmark"><svg viewBox="0 0 24 24"><path d="M17 8c0-2.2-2.2-4-5-4S7 5.8 7 8c0 2.2 2 3.5 5 4.5s5 2.3 5 4.5-2.2 4-5 4-5-1.8-5-4"/></svg></div>
+      <div><div class="lname">Samsat GIDA</div><div class="lsub">Çiğköfte &amp; Lezzet</div></div>
+    </div>
+    <div class="locpill">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div><span class="llabel">Teslimat Noktası</span><span class="lcity">Sancaktepe, İstanbul</span></div>
+      <svg class="lchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="srch">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Ürün, kategori veya içerik ara…">
+    </div>
+    <div class="hact">
+      <button class="bgh">Giriş Yap</button>
+      <button class="bcart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Sepetim <span class="ccount" id="ccount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="pnav">
+  <div class="pni">
+    <div class="ptab">Anasayfa</div>
+    <div class="ptab">Kurumsal</div>
+    <div class="ptab on">Ürünlerimiz</div>
+    <div class="ptab">Kampanyalar</div>
+    <div class="ptab">İletişim</div>
+    <div class="ptab">Başvuru Formu</div>
+  </div>
+</nav>
+
+<div class="bcrumb">
+  <div class="bci">
+    <a href="#">Anasayfa</a>
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    <span class="cur">Ürün Kataloğu</span>
+  </div>
+</div>
+
+<div class="main">
+  <aside class="sidebar">
+    <div class="sblock">
+      <div class="stitle">Kategoriler</div>
+      <div class="crow on" data-f="tumu"><div class="cico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><span>Tüm Ürünler</span><span class="cct">13</span></div>
+      <div class="crow" data-f="cigkofte"><div class="cico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg></div><span>Çiğköfte</span><span class="cct">3</span></div>
+      <div class="crow" data-f="durum"><div class="cico"><svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><span>Dürüm &amp; Wrap</span><span class="cct">3</span></div>
+      <div class="crow" data-f="sokak"><div class="cico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><span>Sokak Lezzetleri</span><span class="cct">2</span></div>
+      <div class="crow" data-f="tatlilar"><div class="cico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><span>Tatlılar</span><span class="cct">2</span></div>
+      <div class="crow" data-f="soslar"><div class="cico"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div><span>Soslar</span><span class="cct">4</span></div>
+    </div>
+    <div class="hrsblk">
+      <div class="stitle">Hizmet Saatleri</div>
+      <div class="hrow"><span>Pzt – Cuma</span><span class="hopen">09:00 – 22:00</span></div>
+      <div class="hrow"><span>Cumartesi</span><span class="hopen">10:00 – 22:00</span></div>
+      <div class="hrow"><span>Pazar</span><span class="hopen">11:00 – 20:00</span></div>
+    </div>
+    <div class="tblk">
+      <div class="tpill"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>350+ Aktif Bayi, 55+ Şehir</span></div>
+      <div class="tpill"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Kurumsal Teslimat Hizmeti</span></div>
+      <div class="tpill"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Hijyen &amp; Kalite Sertifikalı</span></div>
+    </div>
+    <div class="ctblk">
+      <h4>Kurumsal &amp; Toplu Sipariş</h4>
+      <p>30 kişi ve üzeri organizasyonlar için öncelikli hizmet ve özel fiyatlandırma.</p>
+      <div class="cline"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.9v2.02z"/></svg>0850 850 88 34</div>
+      <div class="cline"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.9v2.02z"/></svg>0530 302 00 01</div>
+      <button class="bwa" onclick="window.open('https://wa.me/905303020001','_blank')">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+        WhatsApp ile Ulaş
+      </button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <!-- BANNERS -->
+    <div class="banners">
+      <div class="bnr bn1" onclick="openModal('porsiyon')">
+        <div class="bni">
+          <div class="bnl">
+            <div class="bnlbl">Günün Fırsatı</div>
+            <h2>Porsiyon Çiğköfte<br>ile sana gelsin</h2>
+            <p>Özel baharat karışımı ve taze malzemelerle hazırlanan klasik Samsat lezzeti.</p>
+            <div class="bnact">
+              <button class="bnbtn" onclick="event.stopPropagation();openModal('porsiyon')">Sipariş Ver</button>
+              <span class="bnbdg">%20 İndirim</span>
+            </div>
+          </div>
+          <div class="bnr2"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/porsiyon-cR18329f8a7-5d86-4e18-b217-af8034796020.webp" alt=""></div>
+        </div>
+      </div>
+      <div class="bnr bn2" onclick="openModal('tako')">
+        <div class="bni">
+          <div class="bnl">
+            <div class="bnlbl">Yeni Ürün</div>
+            <h2>Samsat Tako ile<br>menüye fark kat</h2>
+            <p>Meksika ilhamıyla geliştirilen tako konseptimiz. Çiğköfte dolgusu, özel sos.</p>
+            <div class="bnact">
+              <button class="bnbtn" onclick="event.stopPropagation();openModal('tako')">Detayları İncele</button>
+            </div>
+          </div>
+          <div class="bnr2"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-takR10726c1f2-c86e-4bfb-8e47-f0042e0f944b.webp" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="sbar">
+      <div class="sc"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><div><div class="sn">350+</div><div class="sl">Aktif Bayi</div></div></div>
+      <div class="sc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div><div class="sn">55+</div><div class="sl">Şehir</div></div></div>
+      <div class="sc"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><div><div class="sn">13</div><div class="sl">Ürün Çeşidi</div></div></div>
+      <div class="sc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><div class="sn">7/12</div><div class="sl">Hizmet</div></div></div>
+    </div>
+
+    <div class="shead"><h2>Ürün Kataloğu</h2><span class="stot" id="tot">13 ürün listeleniyor</span></div>
+    <div class="frow">
+      <button class="fchip on" data-f="tumu">Tümü</button>
+      <button class="fchip" data-f="cigkofte">Çiğköfte</button>
+      <button class="fchip" data-f="durum">Dürüm &amp; Wrap</button>
+      <button class="fchip" data-f="sokak">Sokak Lezzetleri</button>
+      <button class="fchip" data-f="tatlilar">Tatlılar</button>
+      <button class="fchip" data-f="soslar">Soslar</button>
+    </div>
+
+    <div class="pgrid" id="pgrid">
+
+      <div class="pcard" data-cat="cigkofte" onclick="openModal('porsiyon')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/porsiyon-cR18329f8a7-5d86-4e18-b217-af8034796020.webp" alt="Porsiyon Çiğköfte"><div class="ptags"><span class="pt ptr">Fırsat</span></div><span class="pdisc">%20</span><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Çiğköfte</div><div class="pname">Porsiyon Çiğköfte</div><div class="pdesc">Özel baharat harmanı ve taptaze malzemelerle hazırlanan klasik Samsat lezzeti.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Vegan</span><span class="pmeta">Taze</span></div><button class="badd" onclick="event.stopPropagation();openModal('porsiyon')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard" data-cat="durum" onclick="openModal('durum')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/durum-cigkR14b5e4c68-0505-450c-a646-85ed0ef02756.webp" alt="Dürüm Çiğköfte"><div class="ptags"><span class="pt ptt">Yeni Menü</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Dürüm &amp; Wrap</div><div class="pname">Dürüm Çiğköfte</div><div class="pdesc">Taze sebzeler ve özel sos eşliğinde çıtır lavaşa sarılmış doyurucu dürüm.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Lavaş</span><span class="pmeta">Özel Sos</span></div><button class="badd" onclick="event.stopPropagation();openModal('durum')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard" data-cat="cigkofte" onclick="openModal('sushi')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/sushi-duruR1dd64d8ed-bfc1-4bc2-b02e-311af5956474.webp" alt="Sushi Çiğköfte"><div class="ptags"><span class="pt ptp">Premium</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Çiğköfte</div><div class="pname">Sushi Çiğköfte</div><div class="pdesc">Japon sushi tekniğinden ilham alınan özel sunum konsepti. Etkinlikler için ideal.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Fusion</span><span class="pmeta">Etkinlik</span></div><button class="badd" onclick="event.stopPropagation();openModal('sushi')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard" data-cat="durum" onclick="openModal('tako')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-takR10726c1f2-c86e-4bfb-8e47-f0042e0f944b.webp" alt="Samsat Tako"><div class="ptags"><span class="pt pta">Yeni</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Dürüm &amp; Wrap</div><div class="pname">Samsat Tako</div><div class="pdesc">Meksika ilhamıyla geliştirilen tako konsepti. Çiğköfte dolgusu ve özel sos eşliğinde.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Meksika</span><span class="pmeta">Yeni</span></div><button class="badd" onclick="event.stopPropagation();openModal('tako')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard" data-cat="durum" onclick="openModal('cipsli')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/cipsli-durR17f0ce09f-670c-45f9-a9dc-2a2919f87d5c.webp" alt="Cipsli Dürüm"><div class="ptags"><span class="pt ptd">Bestseller</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Dürüm &amp; Wrap</div><div class="pname">Cipsli Dürüm</div><div class="pdesc">Çıtır cips ve çiğköftenin bir arada sunulduğu dürüm. Her ısırıkta belirgin lezzet.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Çıtır</span><span class="pmeta">Cips</span></div><button class="badd" onclick="event.stopPropagation();openModal('cipsli')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard" data-cat="sokak" onclick="openModal('islak')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/islak-hambR1e01d6581-d8be-420d-9d15-c35f64e49aaf.webp" alt="Islak Hamburger"><div class="ptags"><span class="pt ptr">Popüler</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Sokak Lezzetleri</div><div class="pname">Islak Hamburger</div><div class="pdesc">Buğulanmış özel ekmekte çiğköfteli iç dolgusu. İstanbul sokak lezzetine Samsat yorumu.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Özel Buğu</span><span class="pmeta">Klasik</span></div><button class="badd" onclick="event.stopPropagation();openModal('islak')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard" data-cat="sokak" onclick="openModal('icli')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/icli-kofteR14aca8301-4880-48ce-8ba3-70e878e9d60c.webp" alt="İçli Köfte"><div class="ptags"><span class="pt ptt">Geleneksel</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Sokak Lezzetleri</div><div class="pname">İçli Köfte</div><div class="pdesc">Dışı çıtır, içi özel harman baharatlarla zenginleştirilmiş geleneksel Anadolu lezzeti.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Anadolu</span><span class="pmeta">Çıtır</span></div><button class="badd" onclick="event.stopPropagation();openModal('icli')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard" data-cat="tatlilar" onclick="openModal('erzurum')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/erzurum-kaR15e4cb74c-7182-4d84-9e7b-d62f7ad66845.webp" alt="Erzurum Kadayıf Dolması"><div class="ptags"><span class="pt pta">Tatlı</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Tatlılar</div><div class="pname">Erzurum Kadayıf Dolması</div><div class="pdesc">Ceviz ve fıstık iç harmanıyla özel yöntemle hazırlanan Erzurum kadayıf dolması.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Ceviz</span><span class="pmeta">El Yapımı</span></div><button class="badd" onclick="event.stopPropagation();openModal('erzurum')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard" data-cat="tatlilar" onclick="openModal('manti')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/mantiR109dc0e39-e862-4b79-8a46-2676137dba47.webp" alt="Mantı"><div class="ptags"><span class="pt ptg">Stokta</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Ana Yemek</div><div class="pname">Mantı</div><div class="pdesc">Yoğurt, tereyağı ve pul biberle servis edilen özel Anadolu mantısı. Tam doyurucu.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Yoğurtlu</span><span class="pmeta">Anadolu</span></div><button class="badd" onclick="event.stopPropagation();openModal('manti')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard dk" data-cat="soslar" onclick="openModal('acisos')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-aciR1ea0f9ec3-5ed9-4a45-86e8-33c479fc605a.webp" alt="Samsat Acı Sos"><div class="ptags"><span class="pt ptr">Acı</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Soslar</div><div class="pname">Samsat Acı Sos</div><div class="pdesc">Özel formülle üretilen yoğun aromalı acı sos. Tüm ürünlerle uyumlu çok amaçlı kullanım.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Acı</span><span class="pmeta">Özel Formül</span></div><button class="badd" onclick="event.stopPropagation();openModal('acisos')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard dk" data-cat="soslar" onclick="openModal('burgersos')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-burR1cbe71782-97a4-44a7-9196-c92d1672777f.webp" alt="Samsat Burger Sos"><div class="ptags"><span class="pt ptd">Özel</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Soslar</div><div class="pname">Samsat Burger Sos</div><div class="pdesc">Hamburger ve sandviçlerle mükemmel uyum. Özel oranlarda formüle edilmiş burger sosu.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Burger</span><span class="pmeta">Kremamsı</span></div><button class="badd" onclick="event.stopPropagation();openModal('burgersos')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard dk" data-cat="soslar" onclick="openModal('afrikasos')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-afrR173ee48e7-f59d-4ec3-80ec-2a9a46dc8f11.webp" alt="Afrika Ateşi Sos"><div class="ptags"><span class="pt pta">Ateşli</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Soslar</div><div class="pname">Samsat Afrika Ateşi Sos</div><div class="pdesc">Afrika kökenli baharat karışımıyla yoğun aromalı, keskin lezzetli ateşli sos.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Afrika</span><span class="pmeta">Yoğun</span></div><button class="badd" onclick="event.stopPropagation();openModal('afrikasos')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+      <div class="pcard dk" data-cat="soslar" onclick="openModal('ranchsos')">
+        <div class="pimg"><img src="https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-ranR1e6090608-351d-47b3-b8ab-ce91de34033e.webp" alt="Ranch Sos"><div class="ptags"><span class="pt ptt">Hafif</span></div><div class="pqa"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Hızlı Sipariş</div></div>
+        <div class="pbody"><div class="pcat">Soslar</div><div class="pname">Samsat Ranch Sos</div><div class="pdesc">Kremamsı yapısı ve dengeli lezzetiyle dürüm ve çiğköfte ürünlerine ideal eşlik eder.</div><div class="pfoot"><div class="pmetas"><span class="pmeta">Ranch</span><span class="pmeta">Kremamsı</span></div><button class="badd" onclick="event.stopPropagation();openModal('ranchsos')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ekle</button></div></div>
+      </div>
+
+    </div>
+
+    <!-- INFO STRIP -->
+    <div class="istrip">
+      <div class="icard"><div class="iico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><h4>Ev &amp; Aile Siparişleri</h4><p>Minimum 20 kişilik grup organizasyonları için özel menü ve fiyatlandırma.</p></div></div>
+      <div class="icard"><div class="iico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div><h4>Kurumsal Sipariş</h4><p>Ofis, toplantı ve kurumsal etkinlikler için öncelikli hizmet ve özel fiyatlandırma.</p></div></div>
+      <div class="icard"><div class="iico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><h4>Hızlı Teslimat</h4><p>İstanbul genelinde özel teslimat ağımızla siparişiniz zamanında kapınıza ulaşır.</p></div></div>
+    </div>
+
+    <!-- PROMO -->
+    <div class="promo">
+      <div class="promo-l">
+        <h2>Kurumsal ve toplu siparişleri<br>tek noktadan planlayın</h2>
+        <p>30 kişi ve üzeri organizasyonlarınızda özel fiyat garantisi, öncelikli teslimat ve kişisel sipariş yöneticisi hizmetiyle yanınızdayız.</p>
+        <div class="promo-a">
+          <button class="pwa" onclick="window.open('https://wa.me/905303020001','_blank')"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>WhatsApp ile Ulaş</button>
+          <button class="pwh">Toplu Teklif Al</button>
+        </div>
+      </div>
+      <div class="pstats">
+        <div class="pst"><div class="psn">350+</div><div class="psl">Bayi</div></div>
+        <div class="pst"><div class="psn">55+</div><div class="psl">Şehir</div></div>
+        <div class="pst"><div class="psn">13</div><div class="psl">Ürün</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="fm">
+    <div class="fb">
+      <div class="fbl"><div class="fbm"><svg viewBox="0 0 24 24"><path d="M17 8c0-2.2-2.2-4-5-4S7 5.8 7 8c0 2.2 2 3.5 5 4.5s5 2.3 5 4.5-2.2 4-5 4-5-1.8-5-4"/></svg></div><span class="fbn">Samsat GIDA</span></div>
+      <p>Türkiye genelinde 350'den fazla bayi ve 55'ten fazla şehirde hizmet sunan Samsat, taze malzemeler ve özel baharat karışımlarıyla hazırladığı ürünleri sizlere ulaştırıyor.</p>
+      <div class="fba"><span class="fbadge">350+ Bayi</span><span class="fbadge">55+ Şehir</span><span class="fbadge">ISO 22000</span><span class="fbadge">HACCP</span></div>
+    </div>
+    <div class="fcol"><h4>Site Haritası</h4><a href="#">Anasayfa</a><a href="#">Kurumsal</a><a href="#">Ürünlerimiz</a><a href="#">Kampanyalar</a><a href="#">İletişim</a></div>
+    <div class="fcol"><h4>Kurumsal</h4><a href="#">Hakkımızda</a><a href="#">Misyon &amp; Vizyon</a><a href="#">Franchise Paketleri</a><a href="#">Başvuru Formu</a><a href="#">KVKK</a></div>
+    <div class="fct"><h4>İletişim</h4>
+      <div class="frow2"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Abdurrahmangazi Mah. No:22/5<br>Sancaktepe / İstanbul</span></div>
+      <div class="frow2"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.9v2.02z"/></svg><span>0850 850 88 34</span></div>
+      <div class="frow2"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.9v2.02z"/></svg><span>0530 302 00 01</span></div>
+      <div class="frow2"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>info@samsatcigkofte.com.tr</span></div>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2026 Samsat GIDA. Tüm hakları saklıdır. &nbsp;|&nbsp; Powered by TTR Bilişim</p>
+    <div class="fsoc">
+      <div class="fsb"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+      <div class="fsb"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+      <div class="fsb"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+      <div class="fsb"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div id="mov" onclick="if(event.target===this)closeModal()">
+  <div id="mbox">
+    <button class="mcls" onclick="closeModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="mgrid">
+      <div class="miside">
+        <img id="mi" src="" alt="">
+        <div class="miov"></div>
+        <div class="mbdgs" id="mbdgs"></div>
+        <div class="micatl" id="micatl"></div>
+      </div>
+      <div class="minfo">
+        <div class="mcatl" id="mcatl"></div>
+        <h2 class="mname" id="mname"></h2>
+        <p class="mdesc" id="mdesc"></p>
+        <div class="mfeats" id="mfeats"></div>
+        <div class="mdiv"></div>
+
+        <!-- GRAMAJ (weighted) -->
+        <div class="qsec" id="qgram">
+          <div class="qlbl">Miktar Seçimi <span class="qmin">— minimum 5 kg</span></div>
+          <div class="qstep">
+            <button class="qbtn" id="gminus" onclick="changeG(-500)">−</button>
+            <div class="qdisp"><span class="qnum" id="gval">5</span><span class="qunit">kg</span></div>
+            <button class="qbtn" onclick="changeG(+500)">+</button>
+          </div>
+          <div class="qhint">500 gr adımlarla artırabilirsiniz</div>
+        </div>
+
+        <!-- ADET (piece) -->
+        <div class="qsec" id="qadet">
+          <div class="qlbl">Adet</div>
+          <div class="qstep">
+            <button class="qbtn" id="aminus" onclick="changeA(-1)">−</button>
+            <div class="qdisp"><span class="qnum" id="aval">1</span><span class="qunit">adet</span></div>
+            <button class="qbtn" onclick="changeA(+1)">+</button>
+          </div>
+        </div>
+
+        <div class="mctas">
+          <button class="ctawa" onclick="orderWA()">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+            WhatsApp ile Sipariş Ver
+          </button>
+          <button class="ctacart" id="cbtn" onclick="addCart()">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Sepete Ekle
+          </button>
+          <a class="ctalink" id="clink" href="#" target="_blank">
+            Ürün Detay Sayfasını Aç
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB = {
+  porsiyon:{name:'Porsiyon Çiğköfte',cat:'Çiğköfte',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/porsiyon-cR18329f8a7-5d86-4e18-b217-af8034796020.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/porsiyon-cigkofte',desc:'Enfes baharatlar ve taptaze malzemelerle hazırlanan klasik Samsat başyapıtı. Her ısırık, lezzetin dansını sunuyor; damaklarınıza unutulmaz bir deneyim yaşatıyor. Her gün taze üretim.',tags:['Vegan','Taze Üretim','Özel Baharat'],badge:'Fırsat',bclr:'#e8192c',disc:'%20 İndirim',weighted:true},
+  durum:{name:'Dürüm Çiğköfte',cat:'Dürüm & Wrap',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/durum-cigkR14b5e4c68-0505-450c-a646-85ed0ef02756.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/durum-cigkofte',desc:'Taze sebzeler ve özel sos eşliğinde çıtır lavaşa sarılmış mükemmel dürüm. Taze çiğköfte ve sebzelerin muhteşem buluşması; lavaşın içindeki her lokma sizi büyüleyecek.',tags:['Taze Lavaş','Özel Sos','Doyurucu'],badge:'Yeni Menü',bclr:'#0d8fa5',weighted:false},
+  sushi:{name:'Sushi Çiğköfte',cat:'Çiğköfte',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/sushi-duruR1dd64d8ed-bfc1-4bc2-b02e-311af5956474.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/sushi-cigkofte',desc:'Japon sushi tekniğinden ilham alınarak geliştirilen özel sunum konsepti. Çiğköfteler sushi rulosuna dönüşüyor; görselliği ve lezzeti bir arada sunan premium etkinlik ürünü.',tags:['Fusion','Premium Sunum','Etkinlik için'],badge:'Premium',bclr:'#7c3aed',weighted:true},
+  tako:{name:'Samsat Tako',cat:'Dürüm & Wrap',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-takR10726c1f2-c86e-4bfb-8e47-f0042e0f944b.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/samsat-tako',desc:'Meksika ilhamıyla geliştirilen tako konsepti. Tako ekmeğinin içinde çiğköfte dolgusu ve özel soslar. Menünüze uluslararası bir tat katan özgün Samsat yorumu.',tags:['Meksika Usulü','Yeni Lezzet','Özel Sos'],badge:'Yeni',bclr:'#b45309',weighted:false},
+  cipsli:{name:'Cipsli Dürüm',cat:'Dürüm & Wrap',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/cipsli-durR17f0ce09f-670c-45f9-a9dc-2a2919f87d5c.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/cipsli-durum',desc:'Çıtır cips ve çiğköftenin bir arada sunulduğu dürüm. Her ısırıkta belirgin doku katmanları ve lezzet patlaması. Çıtır cipsin çiğköfteyle kusursuz uyumu.',tags:['Çıtır Cips','Bestseller','Doyurucu'],badge:'Bestseller',bclr:'#111827',weighted:false},
+  islak:{name:'Islak Hamburger',cat:'Sokak Lezzetleri',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/islak-hambR1e01d6581-d8be-420d-9d15-c35f64e49aaf.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/islak-hamburger',desc:'Buğulanmış özel ekmekte çiğköfteli iç dolgusu. İstanbul\'un efsane sokak lezzetine Samsat\'ın özgün yorumu. Nefis aromalı buğu ve özel sosun iç içe geçtiği vazgeçilmez lezzet.',tags:['Sokak Lezzeti','Özel Buğu','İstanbul Klasiği'],badge:'Popüler',bclr:'#e8192c',weighted:false},
+  icli:{name:'İçli Köfte',cat:'Sokak Lezzetleri',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/icli-kofteR14aca8301-4880-48ce-8ba3-70e878e9d60c.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/icli-kofte',desc:'Dışı çıtır, içi özel harman baharatlarla zenginleştirilmiş geleneksel Anadolu lezzeti. Samsat\'ın özenle hazırladığı her içli köfte, lezzetin en saf haliyle buluşturuyor.',tags:['Geleneksel','Çıtır Kabuk','Anadolu Usulü'],badge:'Geleneksel',bclr:'#0d8fa5',weighted:true},
+  erzurum:{name:'Erzurum Kadayıf Dolması',cat:'Tatlılar',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/erzurum-kaR15e4cb74c-7182-4d84-9e7b-d62f7ad66845.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/erzurum-kadayif-dolmasi',desc:'Erzurum\'un meşhur kadayıf dolması. Ceviz ve fıstık iç harmanıyla özel yöntemle hazırlanır. Her lokmada tarihin derinliklerinden gelen otantik Anadolu tatlı geleneği.',tags:['Erzurum Usulü','Ceviz & Fıstık','El Yapımı'],badge:'Tatlı',bclr:'#b45309',weighted:true},
+  manti:{name:'Mantı',cat:'Ana Yemek',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/mantiR109dc0e39-e862-4b79-8a46-2676137dba47.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/manti',desc:'Yoğurt, tereyağı ve pul biberle servis edilen özel Anadolu mantısı. İnce hamur ve özel iç harcıyla hazırlanan her tabak, tam bir Anadolu sofrası deneyimi sunuyor.',tags:['Anadolu','Yoğurtlu','El Açması'],badge:'Stokta',bclr:'#16a34a',weighted:true},
+  acisos:{name:'Samsat Acı Sos',cat:'Soslar',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-aciR1ea0f9ec3-5ed9-4a45-86e8-33c479fc605a.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/samsat-aci-sos',desc:'Özel formülle üretilen yoğun aromalı acı sos. Samsat\'ın tüm ürünleriyle mükemmel uyum sağlayan çok amaçlı sos. Gerçek acı sevenler için vazgeçilmez tamamlayıcı.',tags:['Acı','Özel Formül','Çok Amaçlı'],badge:'Acı',bclr:'#e8192c',weighted:false},
+  burgersos:{name:'Samsat Burger Sos',cat:'Soslar',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-burR1cbe71782-97a4-44a7-9196-c92d1672777f.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/samsat-burger-sos',desc:'Hamburger ve sandviçlerle mükemmel uyum sağlayan özel oranlarda formüle edilmiş Samsat burger sosu. Dengeli acılık ve kremamsı dokusuyla her lokmanın lezzetini katlıyor.',tags:['Burger','Kremamsı','Dengeli Acı'],badge:'Özel',bclr:'#374151',weighted:false},
+  afrikasos:{name:'Samsat Afrika Ateşi Sos',cat:'Soslar',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-afrR173ee48e7-f59d-4ec3-80ec-2a9a46dc8f11.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/samsat-afrika-atesi-sos',desc:'Afrika kökenli baharat karışımıyla oluşturulan yoğun aromalı, keskin ve ateşli sos. Gerçek acı sevenler için özel geliştirilen bu formül, damağınızda unutulmaz bir ateş bırakıyor.',tags:['Afrika Baharatı','Yoğun Aroma','Ateşli'],badge:'Ateşli',bclr:'#b45309',weighted:false},
+  ranchsos:{name:'Samsat Ranch Sos',cat:'Soslar',img:'https://panel.ttkobi.gen.tr/images/uploads/F376/samsat-ranR1e6090608-351d-47b3-b8ab-ce91de34033e.webp',url:'https://samsatcigkofte.com.tr/tr/UrunDetay/samsat-ranch-sos',desc:'Kremamsı yapısı ve dengeli lezzetiyle dürüm ve çiğköfte ürünlerine ideal eşlik eden ranch sosu. Özel baharat harmanı ve kremamsı dokusuyla her lokmanın yanında mükemmel tamamlayıcı.',tags:['Kremamsı','Hafif','Ranch Usulü'],badge:'Hafif',bclr:'#0d8fa5',weighted:false}
+};
+
+let cartN=0, cur=null, gram=5000, adet=1;
+
+function openModal(id){
+  const p=DB[id]; if(!p) return;
+  cur=p; gram=5000; adet=1;
+  document.getElementById('mi').src=p.img;
+  document.getElementById('mi').alt=p.name;
+  document.getElementById('mcatl').textContent=p.cat;
+  document.getElementById('micatl').textContent=p.cat;
+  document.getElementById('mname').textContent=p.name;
+  document.getElementById('mdesc').textContent=p.desc;
+  document.getElementById('clink').href=p.url;
+  let bh=`<span class="mbdg" style="background:${p.bclr}">${p.badge}</span>`;
+  if(p.disc) bh+=`<span class="mbdg" style="background:rgba(22,163,74,.9)">${p.disc}</span>`;
+  document.getElementById('mbdgs').innerHTML=bh;
+  document.getElementById('mfeats').innerHTML=p.tags.map(t=>`<span class="mfeat">${t}</span>`).join('');
+  const qg=document.getElementById('qgram'), qa=document.getElementById('qadet');
+  if(p.weighted){qg.style.display='block';qa.style.display='none';renderG();}
+  else{qg.style.display='none';qa.style.display='block';renderA();}
+  resetCBtn();
+  document.getElementById('mov').style.display='block';
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('mov').style.display='none';
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function renderG(){
+  const kg=gram/1000;
+  document.getElementById('gval').textContent=Number.isInteger(kg)?kg:kg.toFixed(1);
+  document.getElementById('gminus').disabled=gram<=5000;
+}
+function changeG(d){const n=gram+d;if(n<5000)return;gram=n;renderG();}
+
+function renderA(){
+  document.getElementById('aval').textContent=adet;
+  document.getElementById('aminus').disabled=adet<=1;
+}
+function changeA(d){const n=adet+d;if(n<1)return;adet=n;renderA();}
+
+function getSummary(){
+  if(!cur) return '';
+  if(cur.weighted){const kg=gram/1000;return `${cur.name} — ${Number.isInteger(kg)?kg:kg.toFixed(1)} kg`;}
+  return `${cur.name} — ${adet} adet`;
+}
+function orderWA(){
+  const msg=encodeURIComponent(`Merhaba, Samsat GIDA'dan sipariş vermek istiyorum:\n\n${getSummary()}\n\nBilgi ve fiyat alabilir miyim?`);
+  window.open(`https://wa.me/905303020001?text=${msg}`,'_blank');
+}
+function addCart(){
+  cartN++;
+  document.getElementById('ccount').textContent=cartN;
+  const b=document.getElementById('cbtn');
+  b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Sepete Eklendi';
+  b.style.background='#16a34a';
+  setTimeout(resetCBtn,1800);
+}
+function resetCBtn(){
+  const b=document.getElementById('cbtn'); if(!b) return;
+  b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="white" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Sepete Ekle';
+  b.style.background='';
+}
+
+/* Category filter */
+const FMAP={tumu:null,cigkofte:'cigkofte',durum:'durum',sokak:'sokak',tatlilar:'tatlilar',soslar:'soslar'};
+function applyF(v){
+  let n=0;
+  document.querySelectorAll('#pgrid .pcard').forEach(c=>{
+    const show=!v||c.dataset.cat===v;
+    c.style.display=show?'flex':'none';
+    if(show)n++;
+  });
+  const el=document.getElementById('tot');
+  if(el) el.textContent=n+' ürün listeleniyor';
+}
+function syncF(f){
+  document.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('on',c.dataset.f===f));
+  document.querySelectorAll('.crow').forEach(r=>r.classList.toggle('on',r.dataset.f===f));
+  applyF(FMAP[f]);
+}
+document.querySelectorAll('.fchip').forEach(c=>c.addEventListener('click',()=>syncF(c.dataset.f)));
+document.querySelectorAll('.crow').forEach(r=>r.addEventListener('click',()=>syncF(r.dataset.f)));
+document.querySelectorAll('.ptab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.ptab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+}));
+</script>
+</body>
+</html>
